@@ -3,601 +3,1104 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Steven Nichols – Front End Developer</title>
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<title>Steven Nichols — Front End Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Syne:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --cream: #F7F4EE;
-    --dark: #1C1A16;
-    --brown: #6B4F35;
-    --gold: #C8963E;
-    --muted: #7A7468;
-    --border: rgba(107,79,53,0.15);
-  }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--cream);
-    color: var(--dark);
-    font-size: 16px;
-    line-height: 1.7;
-  }
-
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1.2rem 4rem;
-    background: rgba(247,244,238,0.92);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .nav-logo {
-    font-family: 'Lora', serif;
-    font-size: 1.1rem;
-    font-weight: 600;
-    letter-spacing: 0.01em;
-    color: var(--dark);
-    text-decoration: none;
-  }
-
-  .nav-links {
-    display: flex;
-    gap: 2rem;
-    list-style: none;
-  }
-
-  .nav-links a {
-    font-size: 0.85rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-
-  .nav-links a:hover { color: var(--dark); }
-
-  .hero {
-    min-height: 100vh;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    padding-top: 80px;
-  }
-
-  .hero-left {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 6rem 4rem 6rem 6rem;
-  }
-
-  .hero-eyebrow {
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 1.5rem;
-  }
-
-  .hero-name {
-    font-family: 'Lora', serif;
-    font-size: clamp(2.8rem, 5vw, 4.5rem);
-    font-weight: 600;
-    line-height: 1.1;
-    margin-bottom: 1rem;
-    color: var(--dark);
-  }
-
-  .hero-name em {
-    font-style: italic;
-    color: var(--brown);
-  }
-
-  .hero-tagline {
-    font-size: 1.1rem;
-    color: var(--muted);
-    font-weight: 300;
-    max-width: 420px;
-    margin-bottom: 3rem;
-    line-height: 1.8;
-  }
-
-  .hero-cta {
-    display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-
-  .btn-primary {
-    background: var(--dark);
-    color: var(--cream);
-    border: none;
-    padding: 0.85rem 2rem;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.9rem;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    cursor: pointer;
-    text-decoration: none;
-    transition: background 0.2s;
-    display: inline-block;
-  }
-
-  .btn-primary:hover { background: var(--brown); }
-
-  .btn-outline {
-    background: transparent;
-    color: var(--dark);
-    border: 1px solid var(--dark);
-    padding: 0.85rem 2rem;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.9rem;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    cursor: pointer;
-    text-decoration: none;
-    transition: all 0.2s;
-    display: inline-block;
-  }
-
-  .btn-outline:hover {
-    background: var(--dark);
-    color: var(--cream);
-  }
-
-  .hero-right {
-    position: relative;
-    background: var(--dark);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-  }
-
-  .hero-graphic {
-    position: relative;
-    width: 320px;
-    height: 320px;
-  }
-
-  .hero-circle-outer {
-    width: 320px;
-    height: 320px;
-    border-radius: 50%;
-    border: 1px solid rgba(200,150,62,0.3);
-    position: absolute;
-    top: 0; left: 0;
-    animation: rotate 20s linear infinite;
-  }
-
-  .hero-circle-inner {
-    width: 220px;
-    height: 220px;
-    border-radius: 50%;
-    border: 1px solid rgba(200,150,62,0.15);
-    position: absolute;
-    top: 50px; left: 50px;
-  }
-
-  .hero-initials {
-    position: absolute;
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-    font-family: 'Lora', serif;
-    font-size: 5rem;
-    font-weight: 600;
-    color: var(--cream);
-    opacity: 0.9;
-  }
-
-  .hero-dot {
-    position: absolute;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--gold);
-  }
-
-  .dot1 { top: -5px; left: 50%; transform: translateX(-50%); }
-  .dot2 { bottom: -5px; left: 50%; transform: translateX(-50%); }
-  .dot3 { left: -5px; top: 50%; transform: translateY(-50%); }
-  .dot4 { right: -5px; top: 50%; transform: translateY(-50%); }
-
-  .hero-stats {
-    position: absolute;
-    bottom: 3rem;
-    left: 3rem;
-    display: flex;
-    gap: 2.5rem;
-  }
-
-  .stat-item { text-align: left; }
-
-  .stat-num {
-    font-family: 'Lora', serif;
-    font-size: 2rem;
-    font-weight: 600;
-    color: var(--cream);
-    line-height: 1;
-  }
-
-  .stat-label {
-    font-size: 0.7rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: rgba(247,244,238,0.4);
-    margin-top: 4px;
-  }
-
-  section { padding: 7rem 6rem; }
-
-  .section-label {
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 1rem;
-  }
-
-  .section-heading {
-    font-family: 'Lora', serif;
-    font-size: clamp(2rem, 3.5vw, 3rem);
-    font-weight: 600;
-    line-height: 1.2;
-    margin-bottom: 2rem;
-    max-width: 600px;
-  }
-
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 6rem;
-    align-items: start;
-    margin-top: 4rem;
-  }
-
-  .about-text p {
-    color: var(--muted);
-    font-weight: 300;
-    font-size: 1.05rem;
-    margin-bottom: 1.5rem;
-    line-height: 1.85;
-  }
-
-  .about-text p strong {
-    color: var(--dark);
-    font-weight: 500;
-  }
-
-  .values-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-
-  .value-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 1rem;
-    padding: 1.25rem 1.5rem;
-    border: 1px solid var(--border);
-    background: white;
-  }
-
-  .value-icon {
-    width: 36px;
-    height: 36px;
-    background: var(--dark);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .value-icon svg {
-    width: 16px;
-    height: 16px;
-    stroke: var(--gold);
-    fill: none;
-    stroke-width: 1.5;
-  }
-
-  .value-text strong {
-    display: block;
-    font-size: 0.9rem;
-    font-weight: 500;
-    margin-bottom: 0.2rem;
-  }
-
-  .value-text span {
-    font-size: 0.82rem;
-    color: var(--muted);
-    font-weight: 300;
-  }
-
-  .skills-section {
-    background: var(--dark);
-    color: var(--cream);
-  }
-
-  .skills-section .section-heading { color: var(--cream); }
-
-  .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2px;
-    margin-top: 4rem;
-  }
-
-  .skill-card {
-    background: rgba(255,255,255,0.04);
-    padding: 2.5rem 2rem;
-    border: 1px solid rgba(255,255,255,0.06);
-    transition: background 0.2s;
-  }
-
-  .skill-card:hover { background: rgba(255,255,255,0.07); }
-
-  .skill-category {
-    font-size: 0.7rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 1rem;
-  }
-
-  .skill-name {
-    font-family: 'Lora', serif;
-    font-size: 1.3rem;
-    font-weight: 600;
-    color: var(--cream);
-    margin-bottom: 0.75rem;
-  }
-
-  .skill-desc {
-    font-size: 0.85rem;
-    color: rgba(247,244,238,0.45);
-    font-weight: 300;
-    line-height: 1.7;
-  }
-
-  .skill-bar {
-    margin-top: 1.5rem;
-    height: 2px;
-    background: rgba(255,255,255,0.08);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .skill-fill {
-    height: 100%;
-    background: var(--gold);
-  }
-
-  .projects-section { background: #F0ECE4; }
-
-  .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
-    margin-top: 4rem;
-  }
-
-  .project-card {
-    background: white;
-    border: 1px solid var(--border);
-    overflow: hidden;
-    transition: transform 0.2s;
-  }
-
-  .project-card:hover { transform: translateY(-4px); }
-
-  .project-thumb {
-    height: 180px;
-    background: var(--dark);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .project-thumb-text {
-    font-family: 'Lora', serif;
-    font-size: 1rem;
-    color: rgba(247,244,238,0.3);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-
-  .project-thumb-accent {
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    height: 3px;
-    background: var(--gold);
-  }
-
-  .project-body { padding: 1.5rem; }
-
-  .project-tag {
-    font-size: 0.68rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--gold);
-    font-weight: 500;
-    margin-bottom: 0.6rem;
-  }
-
-  .project-title {
-    font-family: 'Lora', serif;
-    font-size: 1.15rem;
-    font-weight: 600;
-    margin-bottom: 0.6rem;
-    color: var(--dark);
-  }
-
-  .project-desc {
-    font-size: 0.85rem;
-    color: var(--muted);
-    font-weight: 300;
-    line-height: 1.7;
-    margin-bottom: 1.2rem;
-  }
-
-  .project-tech {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-  }
-
-  .tech-tag {
-    font-size: 0.72rem;
-    padding: 0.2rem 0.6rem;
-    background: var(--cream);
-    color: var(--muted);
-    border: 1px solid var(--border);
-    letter-spacing: 0.04em;
-  }
-
-  .contact-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6rem;
-    margin-top: 4rem;
-    align-items: start;
-  }
-
-  .contact-info p {
-    color: var(--muted);
-    font-weight: 300;
-    margin-bottom: 2rem;
-    font-size: 1.05rem;
-    line-height: 1.85;
-  }
-
-  .contact-details {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-  }
-
-  .contact-details li {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    font-size: 0.9rem;
-    color: var(--dark);
-  }
-
-  .contact-details li span.label {
-    font-size: 0.7rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--muted);
-    min-width: 70px;
-  }
-
-  .contact-form {
-    display: flex;
-    flex-direction: column;
-    gap: 1.2rem;
-  }
-
-  .form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-  }
-
-  .form-group label {
-    font-size: 0.72rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--muted);
-    font-weight: 500;
-  }
-
-  .form-group input,
-  .form-group textarea {
-    background: white;
-    border: 1px solid var(--border);
-    padding: 0.85rem 1rem;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.9rem;
-    color: var(--dark);
-    outline: none;
-    transition: border-color 0.2s;
-    resize: none;
-  }
-
-  .form-group input:focus,
-  .form-group textarea:focus { border-color: var(--brown); }
-
-  footer {
-    background: var(--dark);
-    padding: 2.5rem 6rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .footer-name {
-    font-family: 'Lora', serif;
-    font-size: 1rem;
-    color: var(--cream);
-    opacity: 0.6;
-  }
-
-  .footer-note {
-    font-size: 0.78rem;
-    color: rgba(247,244,238,0.3);
-    letter-spacing: 0.06em;
-  }
-
-  @keyframes rotate {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-  }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .fade-up { animation: fadeUp 0.7s ease forwards; }
-  .delay-1 { animation-delay: 0.1s; opacity: 0; }
-  .delay-2 { animation-delay: 0.25s; opacity: 0; }
-  .delay-3 { animation-delay: 0.4s; opacity: 0; }
-  .delay-4 { animation-delay: 0.55s; opacity: 0; }
-
-  @media (max-width: 900px) {
-    nav { padding: 1rem 1.5rem; }
-    .hero { grid-template-columns: 1fr; }
-    .hero-right { display: none; }
-    .hero-left { padding: 4rem 2rem; }
-    section { padding: 5rem 2rem; }
-    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
-    .skills-grid, .projects-grid { grid-template-columns: 1fr; }
-    footer { padding: 2rem 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
-  }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #0D0C0A;
+  --paper: #F5F1EA;
+  --paper2: #EDE8DF;
+  --rust: #B85C3A;
+  --rust-light: #D4724F;
+  --stone: #7C756A;
+  --stone-light: #A09890;
+  --white: #FDFCF9;
+  --line: rgba(13,12,10,0.1);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Syne', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CUSTOM CURSOR */
+.cursor {
+  position: fixed;
+  width: 12px;
+  height: 12px;
+  background: var(--rust);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease, width 0.3s ease, height 0.3s ease, background 0.3s ease;
+  mix-blend-mode: multiply;
+}
+.cursor-ring {
+  position: fixed;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--rust);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.15s ease, width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+  opacity: 0.5;
+}
+.cursor.hover { width: 20px; height: 20px; }
+.cursor-ring.hover { width: 60px; height: 60px; opacity: 0.3; }
+
+/* NOISE OVERLAY */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9997;
+  opacity: 0.4;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 4rem;
+  mix-blend-mode: multiply;
+}
+
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--stone);
+  text-decoration: none;
+  transition: color 0.2s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--rust);
+  transition: width 0.3s ease;
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-links a:hover::after { width: 100%; }
+
+/* ============ HERO ============ */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+
+/* LEFT */
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 10rem 5rem 5rem 6rem;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 22vw;
+  font-weight: 900;
+  line-height: 0.85;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(13,12,10,0.08);
+  position: absolute;
+  top: 50%;
+  left: -2rem;
+  transform: translateY(-55%);
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow-line {
+  width: 40px;
+  height: 1px;
+  background: var(--rust);
+}
+
+.eyebrow-text {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--rust);
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.5rem, 6vw, 5.5rem);
+  font-weight: 900;
+  line-height: 1.0;
+  color: var(--ink);
+  position: relative;
+  z-index: 2;
+  margin-bottom: 2.5rem;
+}
+
+.hero-title .italic {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--rust);
+}
+
+.hero-title .outline-text {
+  -webkit-text-stroke: 1.5px var(--ink);
+  color: transparent;
+}
+
+.hero-sub {
+  font-size: 0.95rem;
+  color: var(--stone);
+  font-weight: 400;
+  max-width: 380px;
+  line-height: 1.9;
+  position: relative;
+  z-index: 2;
+  margin-bottom: 3.5rem;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 1.2rem;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  padding: 1rem 2.5rem;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: none;
+  text-decoration: none;
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+  transition: color 0.4s ease;
+}
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--rust);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.7, 0, 0.3, 1);
+}
+.btn-primary:hover::before { transform: scaleX(1); }
+.btn-primary span { position: relative; z-index: 1; }
+
+.btn-text {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--stone);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: color 0.2s, gap 0.3s;
+}
+.btn-text:hover { color: var(--ink); gap: 0.8rem; }
+.btn-text::after { content: '→'; }
+
+/* RIGHT */
+.hero-right {
+  position: relative;
+  background: var(--ink);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-image-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.75;
+  filter: grayscale(20%) contrast(1.1);
+  display: block;
+}
+
+.hero-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(184,92,58,0.25) 0%, transparent 60%);
+}
+
+.hero-tag {
+  position: absolute;
+  bottom: 3rem;
+  right: 3rem;
+  background: var(--rust);
+  color: var(--white);
+  padding: 1rem 1.5rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  line-height: 1.8;
+}
+
+.hero-tag strong {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.1;
+}
+
+.hero-vertical-text {
+  position: absolute;
+  top: 50%;
+  right: -2.5rem;
+  transform: translateY(-50%) rotate(90deg);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(245,241,234,0.2);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* SCROLL INDICATOR */
+.scroll-indicator {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 6rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  z-index: 10;
+}
+.scroll-line {
+  width: 60px;
+  height: 1px;
+  background: var(--stone-light);
+  position: relative;
+  overflow: hidden;
+}
+.scroll-line::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%;
+  height: 100%;
+  background: var(--rust);
+  animation: scrollLine 2s ease-in-out infinite;
+}
+@keyframes scrollLine {
+  0% { left: -100%; }
+  50% { left: 0%; }
+  100% { left: 100%; }
+}
+.scroll-text {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+
+/* ============ MARQUEE ============ */
+.marquee-section {
+  background: var(--ink);
+  padding: 1.2rem 0;
+  overflow: hidden;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.marquee-track {
+  display: flex;
+  gap: 0;
+  animation: marquee 25s linear infinite;
+  width: max-content;
+}
+.marquee-item {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 0 2rem;
+  white-space: nowrap;
+}
+.marquee-item span {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(245,241,234,0.35);
+}
+.marquee-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--rust);
+  flex-shrink: 0;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ============ ABOUT ============ */
+#about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+
+.about-left {
+  background: var(--ink);
+  padding: 8rem 5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.about-left::before {
+  content: 'ABOUT';
+  position: absolute;
+  bottom: -2rem;
+  left: -1rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 12rem;
+  font-weight: 900;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255,255,255,0.04);
+  pointer-events: none;
+  user-select: none;
+}
+
+.about-section-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin-bottom: 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.about-section-label::before {
+  content: '';
+  width: 30px;
+  height: 1px;
+  background: var(--rust);
+}
+
+.about-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--white);
+  margin-bottom: 2.5rem;
+}
+.about-heading em {
+  font-style: italic;
+  color: var(--rust-light);
+}
+
+.about-body {
+  font-size: 0.95rem;
+  line-height: 1.95;
+  color: rgba(253,252,249,0.5);
+  font-weight: 400;
+  margin-bottom: 1.5rem;
+}
+.about-body strong { color: rgba(253,252,249,0.85); font-weight: 600; }
+
+.about-sig {
+  margin-top: 2.5rem;
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: 2rem;
+  color: var(--rust-light);
+  opacity: 0.8;
+}
+
+.about-right {
+  background: var(--paper2);
+  padding: 8rem 5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.about-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: 2rem;
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.about-card:hover {
+  transform: translateX(6px);
+  box-shadow: -6px 0 0 var(--rust);
+}
+
+.about-card-num {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  font-weight: 900;
+  color: rgba(13,12,10,0.05);
+  line-height: 1;
+}
+
+.about-card-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin-bottom: 0.6rem;
+}
+
+.about-card-text {
+  font-size: 0.9rem;
+  color: var(--stone);
+  line-height: 1.7;
+  font-weight: 400;
+}
+
+/* ============ SKILLS ============ */
+#skills {
+  padding: 8rem 6rem;
+  background: var(--paper);
+  position: relative;
+  overflow: hidden;
+}
+
+.skills-bg-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Playfair Display', serif;
+  font-size: 20rem;
+  font-weight: 900;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(13,12,10,0.035);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.skills-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 5rem;
+  position: relative;
+  z-index: 2;
+}
+
+.skills-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 4vw, 3.8rem);
+  font-weight: 900;
+  line-height: 1.1;
+}
+.skills-heading em {
+  font-style: italic;
+  color: var(--rust);
+  font-weight: 400;
+}
+
+.skills-sub {
+  font-size: 0.85rem;
+  color: var(--stone);
+  max-width: 300px;
+  line-height: 1.8;
+  text-align: right;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  position: relative;
+  z-index: 2;
+}
+
+.skill-card {
+  background: var(--paper);
+  padding: 2.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s ease;
+}
+.skill-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%; height: 0;
+  background: var(--ink);
+  transition: height 0.5s cubic-bezier(0.7, 0, 0.3, 1);
+  z-index: 0;
+}
+.skill-card:hover::before { height: 100%; }
+.skill-card:hover .skill-cat,
+.skill-card:hover .skill-name,
+.skill-card:hover .skill-desc { color: rgba(253,252,249,0.7); }
+.skill-card:hover .skill-name { color: var(--white); }
+.skill-card:hover .skill-bar-bg { background: rgba(255,255,255,0.1); }
+.skill-card:hover .skill-fill { background: var(--rust); }
+
+.skill-cat {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 1;
+  transition: color 0.3s;
+}
+
+.skill-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.6rem;
+  position: relative;
+  z-index: 1;
+  transition: color 0.3s;
+}
+
+.skill-desc {
+  font-size: 0.82rem;
+  color: var(--stone);
+  line-height: 1.7;
+  font-weight: 400;
+  margin-bottom: 1.5rem;
+  position: relative;
+  z-index: 1;
+  transition: color 0.3s;
+}
+
+.skill-bar-bg {
+  height: 2px;
+  background: rgba(13,12,10,0.1);
+  position: relative;
+  z-index: 1;
+  transition: background 0.3s;
+}
+.skill-fill {
+  height: 100%;
+  background: var(--rust);
+  transition: background 0.3s;
+}
+
+.skill-pct {
+  position: absolute;
+  bottom: 2.5rem;
+  right: 2.5rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: rgba(13,12,10,0.05);
+  z-index: 1;
+  transition: color 0.3s;
+}
+.skill-card:hover .skill-pct { color: rgba(255,255,255,0.06); }
+
+/* ============ PROJECTS ============ */
+#projects {
+  background: var(--ink);
+  padding: 8rem 6rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.projects-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: end;
+  margin-bottom: 5rem;
+}
+
+.projects-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 4vw, 3.8rem);
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1.1;
+}
+.projects-heading em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--rust-light);
+}
+
+.projects-intro {
+  font-size: 0.9rem;
+  color: rgba(253,252,249,0.4);
+  line-height: 1.85;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: rgba(255,255,255,0.06);
+}
+
+.project-row {
+  display: grid;
+  grid-template-columns: 80px 1fr auto;
+  gap: 3rem;
+  align-items: center;
+  padding: 2.5rem 3rem;
+  background: var(--ink);
+  cursor: none;
+  transition: background 0.3s;
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+}
+.project-row::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--rust);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.7, 0, 0.3, 1);
+}
+.project-row:hover::before { transform: scaleX(1); }
+.project-row:hover .project-row-num,
+.project-row:hover .project-row-title,
+.project-row:hover .project-row-desc,
+.project-row:hover .project-row-tag,
+.project-row:hover .project-row-arrow { color: var(--white) !important; }
+.project-row:hover .project-row-tech span { background: rgba(255,255,255,0.15); color: var(--white); }
+
+.project-row-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: rgba(253,252,249,0.2);
+  position: relative;
+  z-index: 1;
+  transition: color 0.3s;
+}
+
+.project-row-body { position: relative; z-index: 1; }
+
+.project-row-tag {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--rust-light);
+  margin-bottom: 0.4rem;
+  transition: color 0.3s;
+}
+
+.project-row-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.4rem;
+  transition: color 0.3s;
+}
+
+.project-row-desc {
+  font-size: 0.82rem;
+  color: rgba(253,252,249,0.4);
+  line-height: 1.6;
+  max-width: 500px;
+  transition: color 0.3s;
+}
+
+.project-row-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.project-row-tech {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.project-row-tech span {
+  font-size: 0.62rem;
+  padding: 0.25rem 0.6rem;
+  background: rgba(255,255,255,0.06);
+  color: rgba(253,252,249,0.4);
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  transition: background 0.3s, color 0.3s;
+}
+
+.project-row-arrow {
+  font-size: 1.2rem;
+  color: rgba(253,252,249,0.2);
+  transition: color 0.3s, transform 0.3s;
+}
+.project-row:hover .project-row-arrow { transform: translate(4px, -4px); }
+
+/* ============ CONTACT ============ */
+#contact {
+  background: var(--paper2);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 90vh;
+}
+
+.contact-left {
+  padding: 8rem 5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--paper2);
+  position: relative;
+  overflow: hidden;
+}
+.contact-left::after {
+  content: '"';
+  position: absolute;
+  bottom: -5rem;
+  left: -2rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 30rem;
+  font-weight: 900;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(13,12,10,0.04);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.contact-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.contact-label::before { content: ''; width: 30px; height: 1px; background: var(--rust); }
+
+.contact-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+}
+.contact-heading em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--rust);
+}
+
+.contact-sub {
+  font-size: 0.95rem;
+  color: var(--stone);
+  line-height: 1.85;
+  max-width: 380px;
+  margin-bottom: 3rem;
+}
+
+.contact-details {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+.contact-details li {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  font-size: 0.85rem;
+}
+.contact-details .lbl {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--stone-light);
+  min-width: 65px;
+}
+.contact-details a {
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.contact-details a:hover { color: var(--rust); }
+
+.contact-right {
+  background: var(--ink);
+  padding: 8rem 5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.contact-form-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 3rem;
+  font-style: italic;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.form-field.full { grid-column: 1 / -1; }
+
+.form-field label {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(253,252,249,0.3);
+}
+
+.form-field input,
+.form-field textarea {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  padding: 1rem;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.9rem;
+  color: var(--white);
+  outline: none;
+  transition: border-color 0.3s, background 0.3s;
+  resize: none;
+}
+.form-field input:focus,
+.form-field textarea:focus {
+  border-color: var(--rust);
+  background: rgba(255,255,255,0.06);
+}
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+  color: rgba(253,252,249,0.2);
+}
+
+.btn-submit {
+  margin-top: 1.5rem;
+  background: var(--rust);
+  color: var(--white);
+  border: none;
+  padding: 1.1rem 3rem;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: none;
+  align-self: flex-start;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+}
+.btn-submit::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s cubic-bezier(0.7, 0, 0.3, 1);
+}
+.btn-submit:hover::before { transform: scaleX(1); }
+.btn-submit span { position: relative; z-index: 1; }
+
+/* ============ FOOTER ============ */
+footer {
+  background: var(--ink);
+  padding: 2rem 6rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.footer-left {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-style: italic;
+  color: rgba(253,252,249,0.3);
+}
+.footer-right {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(253,252,249,0.2);
+}
+
+/* ============ ANIMATIONS ============ */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+
+/* Hero load animation */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-eyebrow { animation: fadeUp 0.8s ease 0.2s both; }
+.hero-title { animation: fadeUp 0.8s ease 0.4s both; }
+.hero-sub { animation: fadeUp 0.8s ease 0.6s both; }
+.hero-cta { animation: fadeUp 0.8s ease 0.8s both; }
+.scroll-indicator { animation: fadeUp 0.8s ease 1.0s both; }
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 960px) {
+  nav { padding: 1rem 2rem; }
+  .hero-main { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .hero-left { padding: 8rem 2rem 5rem; }
+  #about { grid-template-columns: 1fr; }
+  .about-left, .about-right { padding: 5rem 2rem; }
+  #skills { padding: 5rem 2rem; }
+  .skills-header { grid-template-columns: 1fr; gap: 1rem; }
+  .skills-sub { text-align: left; }
+  .skills-grid { grid-template-columns: 1fr; }
+  #projects { padding: 5rem 2rem; }
+  .projects-header { grid-template-columns: 1fr; }
+  .project-row { grid-template-columns: 60px 1fr; padding: 1.5rem; gap: 1rem; }
+  .project-row-meta { display: none; }
+  #contact { grid-template-columns: 1fr; }
+  .contact-left, .contact-right { padding: 5rem 2rem; }
+  footer { padding: 1.5rem 2rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+  .hero-number { font-size: 40vw; }
+  .form-row { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 <body>
 
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
 <nav>
   <a class="nav-logo" href="#">Steven Nichols</a>
   <ul class="nav-links">
@@ -609,192 +1112,225 @@
 </nav>
 
 <!-- HERO -->
-<section class="hero" style="padding: 0;">
-  <div class="hero-left">
-    <p class="hero-eyebrow fade-up delay-1">Front End Developer · Ministry Tech</p>
-    <h1 class="hero-name fade-up delay-2">Building for <em>the Church</em>,<br>one line at a time.</h1>
-    <p class="hero-tagline fade-up delay-3">12 years in pastoral ministry. Now building the digital tools that help churches connect, grow, and serve their communities.</p>
-    <div class="hero-cta fade-up delay-4">
-      <a href="#projects" class="btn-primary">View My Work</a>
-      <a href="#contact" class="btn-outline">Get In Touch</a>
+<div class="hero">
+  <div class="hero-main">
+    <div class="hero-left">
+      <div class="hero-number">12</div>
+
+      <div class="hero-eyebrow">
+        <div class="eyebrow-line"></div>
+        <span class="eyebrow-text">Front End Developer · Ministry Tech</span>
+      </div>
+
+      <h1 class="hero-title">
+        Building for<br>
+        <span class="italic">the Church,</span><br>
+        <span class="outline-text">one line</span> at a time.
+      </h1>
+
+      <p class="hero-sub">
+        12 years in pastoral ministry. Now building the digital tools that help churches connect, grow, and serve their communities.
+      </p>
+
+      <div class="hero-cta">
+        <a href="#projects" class="btn-primary"><span>View My Work</span></a>
+        <a href="#contact" class="btn-text">Get In Touch</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-image-wrap">
+        <img src="https://media.thechurchcoassets.com/accounts/8120/1a26e1c0-49c3-4598-b426-d0f7e671c08a-./Steven%20N__trust__.webp" alt="Steven Nichols">
+        <div class="hero-image-overlay"></div>
+      </div>
+      <div class="hero-tag">
+        Rapid City, SD<br>Open to Remote
+        <strong>Let's build.</strong>
+      </div>
+      <div class="hero-vertical-text">Front End Developer · Steven Nichols · Ministry Tech · 2025</div>
     </div>
   </div>
-  <div class="hero-right">
-    <div class="hero-graphic">
-      <div class="hero-circle-outer">
-        <div class="dot1"></div>
-        <div class="dot2"></div>
-        <div class="dot3"></div>
-        <div class="dot4"></div>
-      </div>
-      <div class="hero-circle-inner"></div>
-<img src="https://media.thechurchcoassets.com/accounts/8120/1a26e1c0-49c3-4598-b426-d0f7e671c08a-./Steven%20N__trust__.webp" alt="Steven Nichols" style="
-  width: 220px;
-  height: 220px;
-  border-radius: 50%;
-  object-fit: cover;
-  position: absolute;
-  top: 50px;
-  left: 50px;
-">
-    </div>
-    <div class="hero-stats">
-      <div class="stat-item">
-        <div class="stat-num">12</div>
-        <div class="stat-label">Years in ministry</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-num">500+</div>
-        <div class="stat-label">Lives served</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-num">SD</div>
-        <div class="stat-label">Rapid City</div>
-      </div>
-    </div>
+
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span class="scroll-text">Scroll to explore</span>
   </div>
-</section>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <div class="marquee-item"><span>HTML & CSS</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>JavaScript</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>React</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Git & GitHub</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>UI / UX</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Planning Center</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Ministry Tech</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Remote Ready</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>HTML & CSS</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>JavaScript</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>React</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Git & GitHub</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>UI / UX</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Planning Center</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Ministry Tech</span><div class="marquee-dot"></div></div>
+    <div class="marquee-item"><span>Remote Ready</span><div class="marquee-dot"></div></div>
+  </div>
+</div>
 
 <!-- ABOUT -->
 <section id="about">
-  <p class="section-label">About Me</p>
-  <h2 class="section-heading">Pastor-turned-developer with a heart for the local church.</h2>
-  <div class="about-grid">
-    <div class="about-text">
-      <p>I'm Steven Nichols — a Gillette native who spent 12 years serving in pastoral ministry before transitioning into front end development. I served as Worship Pastor at Journey Church for a decade, then as East Location Pastor at Fountain Springs Church, leading teams, shepherding people, and building systems that helped the church run well.</p>
-      <p>Now I'm channeling those same instincts — <strong>clear communication, team building, system thinking</strong> — into building the web. I understand church culture from the inside, which means I build tools that actually fit how ministry teams work.</p>
-      <p>My wife Brittany and I are raising our kids Quinn and Radek in Rapid City, SD. When I'm not coding you'll find me making coffee, reading, or attempting to keep my beard respectable.</p>
+  <div class="about-left">
+    <div class="about-section-label">About Me</div>
+    <h2 class="about-heading">
+      Pastor-turned-developer<br>with a heart for <em>the local church.</em>
+    </h2>
+    <p class="about-body">
+      I'm Steven Nichols — a Gillette native who spent <strong>12 years serving in pastoral ministry</strong> before transitioning into front end development. I served as Worship Pastor at Journey Church for a decade, then as East Location Pastor at Fountain Springs Church.
+    </p>
+    <p class="about-body">
+      Now I'm channeling those same instincts — <strong>clear communication, team building, system thinking</strong> — into building the web. I understand church culture from the inside, which means I build tools that actually fit how ministry teams work.
+    </p>
+    <div class="about-sig">Steven Nichols</div>
+  </div>
+
+  <div class="about-right">
+    <div class="about-card reveal">
+      <div class="about-card-num">01</div>
+      <div class="about-card-title">Church-native perspective</div>
+      <div class="about-card-text">I know Planning Center, sermon series, volunteer schedules — I've lived it from the inside for over a decade.</div>
     </div>
-    <ul class="values-list">
-      <li class="value-item">
-        <div class="value-icon">
-          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-        </div>
-        <div class="value-text">
-          <strong>Church-native perspective</strong>
-          <span>I know Planning Center, sermon series, volunteer schedules — I've lived it.</span>
-        </div>
-      </li>
-      <li class="value-item">
-        <div class="value-icon">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-        </div>
-        <div class="value-text">
-          <strong>Leadership background</strong>
-          <span>Led staff, volunteers, and cross-ministry teams. I work well with others.</span>
-        </div>
-      </li>
-      <li class="value-item">
-        <div class="value-icon">
-          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.18 19.79 19.79 0 01.21 4.6 2 2 0 012.18 2.4h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9.91a16 16 0 006.18 6.18l1.48-1.48a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-        </div>
-        <div class="value-text">
-          <strong>Remote-ready</strong>
-          <span>Self-directed, accountable, and clear communicator across time zones.</span>
-        </div>
-      </li>
-    </ul>
+    <div class="about-card reveal reveal-delay-1">
+      <div class="about-card-num">02</div>
+      <div class="about-card-title">Leadership background</div>
+      <div class="about-card-text">Led staff, volunteers, and cross-ministry teams. I communicate clearly, work well with others, and lead with empathy.</div>
+    </div>
+    <div class="about-card reveal reveal-delay-2">
+      <div class="about-card-num">03</div>
+      <div class="about-card-title">Remote-ready & self-directed</div>
+      <div class="about-card-text">Accountable, clear communicator across time zones. Rapid City, SD — fully open to remote roles.</div>
+    </div>
+    <div class="about-card reveal reveal-delay-3">
+      <div class="about-card-num">04</div>
+      <div class="about-card-title">Raising a family, building a future</div>
+      <div class="about-card-text">My wife Brittany and I are raising Quinn and Radek here. I code with purpose — this isn't a hobby, it's a calling.</div>
+    </div>
   </div>
 </section>
 
 <!-- SKILLS -->
-<section id="skills" class="skills-section">
-  <p class="section-label" style="color: var(--gold);">Technical Skills</p>
-  <h2 class="section-heading">Currently learning. Always growing.</h2>
+<section id="skills">
+  <div class="skills-bg-text">SKILLS</div>
+  <div class="skills-header reveal">
+    <h2 class="skills-heading">
+      Currently learning.<br><em>Always growing.</em>
+    </h2>
+    <p class="skills-sub">
+      Honest about where I am. Committed to where I'm going. Every skill below is actively in use.
+    </p>
+  </div>
+
   <div class="skills-grid">
-    <div class="skill-card">
-      <div class="skill-category">Foundation</div>
+    <div class="skill-card reveal">
+      <div class="skill-cat">Foundation</div>
       <div class="skill-name">HTML & CSS</div>
-      <div class="skill-desc">Semantic markup, responsive layouts, accessibility, Flexbox and Grid.</div>
-      <div class="skill-bar"><div class="skill-fill" style="width: 70%"></div></div>
+      <div class="skill-desc">Semantic markup, responsive layouts, Flexbox and Grid, accessibility.</div>
+      <div class="skill-bar-bg"><div class="skill-fill" style="width:70%"></div></div>
+      <div class="skill-pct">70</div>
     </div>
-    <div class="skill-card">
-      <div class="skill-category">Interactivity</div>
+    <div class="skill-card reveal reveal-delay-1">
+      <div class="skill-cat">Interactivity</div>
       <div class="skill-name">JavaScript</div>
-      <div class="skill-desc">DOM manipulation, events, async, modern ES6+ patterns.</div>
-      <div class="skill-bar"><div class="skill-fill" style="width: 45%"></div></div>
+      <div class="skill-desc">DOM manipulation, events, async patterns, modern ES6+ syntax.</div>
+      <div class="skill-bar-bg"><div class="skill-fill" style="width:45%"></div></div>
+      <div class="skill-pct">45</div>
     </div>
-    <div class="skill-card">
-      <div class="skill-category">Framework</div>
+    <div class="skill-card reveal reveal-delay-2">
+      <div class="skill-cat">Framework</div>
       <div class="skill-name">React</div>
-      <div class="skill-desc">Components, hooks, state management, and building real interfaces.</div>
-      <div class="skill-bar"><div class="skill-fill" style="width: 20%"></div></div>
+      <div class="skill-desc">Components, hooks, state management, building real interfaces.</div>
+      <div class="skill-bar-bg"><div class="skill-fill" style="width:20%"></div></div>
+      <div class="skill-pct">20</div>
     </div>
-    <div class="skill-card">
-      <div class="skill-category">Version Control</div>
+    <div class="skill-card reveal reveal-delay-1">
+      <div class="skill-cat">Version Control</div>
       <div class="skill-name">Git & GitHub</div>
       <div class="skill-desc">Commits, branches, pull requests, and public portfolio hosting.</div>
-      <div class="skill-bar"><div class="skill-fill" style="width: 40%"></div></div>
+      <div class="skill-bar-bg"><div class="skill-fill" style="width:40%"></div></div>
+      <div class="skill-pct">40</div>
     </div>
-    <div class="skill-card">
-      <div class="skill-category">Design</div>
-      <div class="skill-name">UI / UX Thinking</div>
+    <div class="skill-card reveal reveal-delay-2">
+      <div class="skill-cat">Design</div>
+      <div class="skill-name">UI / UX</div>
       <div class="skill-desc">Clean, user-centered design. I care how things feel, not just function.</div>
-      <div class="skill-bar"><div class="skill-fill" style="width: 55%"></div></div>
+      <div class="skill-bar-bg"><div class="skill-fill" style="width:55%"></div></div>
+      <div class="skill-pct">55</div>
     </div>
-    <div class="skill-card">
-      <div class="skill-category">Ministry Tools</div>
+    <div class="skill-card reveal reveal-delay-3">
+      <div class="skill-cat">Ministry Tools</div>
       <div class="skill-name">Planning Center</div>
-      <div class="skill-desc">Deep familiarity with church management software from years of use.</div>
-      <div class="skill-bar"><div class="skill-fill" style="width: 90%"></div></div>
+      <div class="skill-desc">Deep familiarity with church management software from years of real use.</div>
+      <div class="skill-bar-bg"><div class="skill-fill" style="width:90%"></div></div>
+      <div class="skill-pct">90</div>
     </div>
   </div>
 </section>
 
 <!-- PROJECTS -->
-<section id="projects" class="projects-section">
-  <p class="section-label">Portfolio</p>
-  <h2 class="section-heading">Projects built for the church world.</h2>
-  <div class="projects-grid">
-    <div class="project-card">
-       <div class="project-thumb">
-  <img src="images/grace-community-church-logo.png" 
-       alt="Grace Community Church Logo"
-       style="width:100%; height:100%; object-fit:cover;" />
-  <div class="project-thumb-accent"></div>
-</div>
-        <span class="project-thumb-text">Coming soon</span>
-        <div class="project-thumb-accent"></div>
+<section id="projects">
+  <div class="projects-header reveal">
+    <h2 class="projects-heading">
+      Projects built for<br><em>the church world.</em>
+    </h2>
+    <p class="projects-intro">
+      Each project is designed with ministry teams in mind — the people who use them have never heard of a sprint, but they need tools that just work.
+    </p>
+  </div>
+
+  <div class="projects-list">
+    <div class="project-row reveal">
+      <div class="project-row-num">01</div>
+      <div class="project-row-body">
+        <div class="project-row-tag">Church Website</div>
+        <div class="project-row-title">Grace Community Church</div>
+        <div class="project-row-desc">A responsive church homepage with service times, sermon archive, and volunteer sign-up form.</div>
       </div>
-      <div class="project-body">
-        <div class="project-tag">Church Website</div>
-        <div class="project-title">Grace Community Church</div>
-        <div class="project-desc">A responsive church homepage with service times, sermon archive, and volunteer sign-up form.</div>
-        <div class="project-tech">
-          <span class="tech-tag">HTML</span>
-          <span class="tech-tag">CSS</span>
-          <span class="tech-tag">JavaScript</span>
+      <div class="project-row-meta">
+        <div class="project-row-tech">
+          <span>HTML</span><span>CSS</span><span>JavaScript</span>
         </div>
+        <div class="project-row-arrow">↗</div>
       </div>
     </div>
-    <div class="project-card">
-      <div class="project-thumb">
-        <span class="project-thumb-text">Coming soon</span>
-        <div class="project-thumb-accent"></div>
+
+    <div class="project-row reveal reveal-delay-1">
+      <div class="project-row-num">02</div>
+      <div class="project-row-body">
+        <div class="project-row-tag">App UI</div>
+        <div class="project-row-title">Event Registration App</div>
+        <div class="project-row-desc">A clean, mobile-first registration flow for church events and retreats.</div>
       </div>
-      <div class="project-body">
-        <div class="project-tag">App UI</div>
-        <div class="project-title">Event Registration App</div>
-        <div class="project-desc">A clean, mobile-first registration flow for church events and retreats.</div>
-        <div class="project-tech">
-          <span class="tech-tag">React</span>
-          <span class="tech-tag">CSS</span>
+      <div class="project-row-meta">
+        <div class="project-row-tech">
+          <span>React</span><span>CSS</span>
         </div>
+        <div class="project-row-arrow">↗</div>
       </div>
     </div>
-    <div class="project-card">
-      <div class="project-thumb">
-        <span class="project-thumb-text">Coming soon</span>
-        <div class="project-thumb-accent"></div>
+
+    <div class="project-row reveal reveal-delay-2">
+      <div class="project-row-num">03</div>
+      <div class="project-row-body">
+        <div class="project-row-tag">Dashboard</div>
+        <div class="project-row-title">Volunteer Scheduler</div>
+        <div class="project-row-desc">A simple team scheduling tool built for worship leaders managing weekly rotations.</div>
       </div>
-      <div class="project-body">
-        <div class="project-tag">Dashboard</div>
-        <div class="project-title">Volunteer Scheduler</div>
-        <div class="project-desc">A simple team scheduling tool built for worship leaders managing weekly rotations.</div>
-        <div class="project-tech">
-          <span class="tech-tag">React</span>
-          <span class="tech-tag">JavaScript</span>
+      <div class="project-row-meta">
+        <div class="project-row-tech">
+          <span>React</span><span>JavaScript</span>
         </div>
+        <div class="project-row-arrow">↗</div>
       </div>
     </div>
   </div>
@@ -802,40 +1338,98 @@
 
 <!-- CONTACT -->
 <section id="contact">
-  <p class="section-label">Contact</p>
-  <h2 class="section-heading">Let's build something for the church together.</h2>
-  <div class="contact-grid">
-    <div class="contact-info">
-      <p>I'm currently learning and building, with an eye toward remote front end roles in the ministry tech space. If you're a church, nonprofit, or ministry organization looking for someone who gets your world — let's talk.</p>
-      <ul class="contact-details">
-        <li><span class="label">Email</span> smrnichols@gmail.com</li>
-        <li><span class="label">Phone</span> (307) 660-4866</li>
-        <li><span class="label">Location</span> Rapid City, SD — Open to remote</li>
-        <li><span class="label">GitHub</span> github.com/stevennichols</li>
-      </ul>
-    </div>
-    <form class="contact-form" onsubmit="return false;">
-      <div class="form-group">
-        <label>Your Name</label>
-        <input type="text" placeholder="Jane Smith">
+  <div class="contact-left">
+    <div class="contact-label">Let's Talk</div>
+    <h2 class="contact-heading">
+      Let's build something<br>for the church <em>together.</em>
+    </h2>
+    <p class="contact-sub">
+      I'm currently learning and building, with an eye toward remote front end roles in the ministry tech space. If you're a church, nonprofit, or ministry organization — let's talk.
+    </p>
+    <ul class="contact-details">
+      <li><span class="lbl">Email</span><a href="mailto:smrnichols@gmail.com">smrnichols@gmail.com</a></li>
+      <li><span class="lbl">Phone</span><a href="tel:3076604866">(307) 660-4866</a></li>
+      <li><span class="lbl">Location</span><span>Rapid City, SD — Open to Remote</span></li>
+      <li><span class="lbl">GitHub</span><a href="https://github.com/stevennichols" target="_blank">github.com/stevennichols</a></li>
+    </ul>
+  </div>
+
+  <div class="contact-right">
+    <div class="contact-form-heading">Send a message.</div>
+    <form onsubmit="return false;">
+      <div class="form-row">
+        <div class="form-field">
+          <label>Your Name</label>
+          <input type="text" placeholder="Jane Smith">
+        </div>
+        <div class="form-field">
+          <label>Email</label>
+          <input type="email" placeholder="jane@yourchurch.org">
+        </div>
       </div>
-      <div class="form-group">
-        <label>Email</label>
-        <input type="email" placeholder="jane@yourchurch.org">
+      <div class="form-field">
+        <label>Organization</label>
+        <input type="text" placeholder="Grace Community Church">
       </div>
-      <div class="form-group">
+      <div class="form-field">
         <label>Message</label>
         <textarea rows="5" placeholder="Tell me about your project or role..."></textarea>
       </div>
-      <button type="submit" class="btn-primary" style="align-self: flex-start;">Send Message</button>
+      <button type="submit" class="btn-submit"><span>Send Message</span></button>
     </form>
   </div>
 </section>
 
+<!-- FOOTER -->
 <footer>
-  <span class="footer-name">Steven Nichols</span>
-  <span class="footer-note">Front End Developer · Rapid City, SD · Open to Remote</span>
+  <span class="footer-left">Steven Nichols</span>
+  <span class="footer-right">Front End Developer · Rapid City, SD · Open to Remote · 2025</span>
 </footer>
 
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursorRing');
+let mouseX = 0, mouseY = 0;
+let ringX = 0, ringY = 0;
+
+document.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+  cursor.style.left = mouseX + 'px';
+  cursor.style.top = mouseY + 'px';
+});
+
+function animateCursorRing() {
+  ringX += (mouseX - ringX) * 0.12;
+  ringY += (mouseY - ringY) * 0.12;
+  cursorRing.style.left = ringX + 'px';
+  cursorRing.style.top = ringY + 'px';
+  requestAnimationFrame(animateCursorRing);
+}
+animateCursorRing();
+
+document.querySelectorAll('a, button, .project-row, .about-card, .skill-card').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.classList.add('hover');
+    cursorRing.classList.add('hover');
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.classList.remove('hover');
+    cursorRing.classList.remove('hover');
+  });
+});
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+</script>
 </body>
 </html>
